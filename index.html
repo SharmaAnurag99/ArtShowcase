@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ART CULTURE | The Creative Muse</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@100;200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #1a1a1a;
+            --accent-color: #8b4513; /* Terracotta */
+            --secondary-bg: #f9f7f2;
+            --text-muted: #717171;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .serif-font {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .section-padding {
+            padding: 12rem 2rem;
+        }
+
+        .art-card {
+            background: #fff;
+            border: 1px solid #eeeeee;
+            padding: 1rem;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .art-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .custom-cursor {
+            width: 12px;
+            height: 12px;
+            background: var(--text-color);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.2s ease, width 0.3s ease, height 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--text-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        .reveal-up {
+            overflow: hidden;
+        }
+
+        .reveal-up span {
+            display: block;
+            transform: translateY(100%);
+        }
+
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 6rem 1rem;
+            }
+        }
+    </style>
+  
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fartshowcas1784back.builtwithrocket.new&_be=https%3A%2F%2Fappanalytics.rocket.new&_v=0.1.13"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.2"></script>
+  </head>
+<body class="antialiased selection:bg-stone-200 selection:text-stone-900">
+    <div class="noise-overlay"></div>
+    <div class="custom-cursor" id="cursor"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-[1000] px-8 py-10 flex justify-between items-center transition-all duration-500" id="navbar">
+        <a href="#" class="serif-font text-3xl font-medium tracking-tight italic">The Muse.</a>
+        <div class="hidden md:flex gap-16 text-[11px] font-medium tracking-[0.3em] uppercase">
+            <a href="#gallery" class="nav-link relative">Gallery</a>
+            <a href="#exhibitions" class="nav-link relative">Exhibitions</a>
+            <a href="#process" class="nav-link relative">Process</a>
+            <a href="#journal" class="nav-link relative">Journal</a>
+            <a href="#connect" class="nav-link relative">Connect</a>
+        </div>
+        <button class="text-[11px] font-bold tracking-[0.2em] uppercase border-b border-black pb-1 hover:opacity-50 transition-opacity">
+            Private View
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex flex-col justify-center items-center px-4 overflow-hidden bg-[#fbfbf9]">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] aspect-square border-[0.5px] border-black/5 rounded-full z-0"></div>
+        
+        <div class="relative z-10 text-center">
+            <div class="reveal-up mb-4">
+                <span class="text-[12px] font-bold tracking-[0.6em] uppercase text-stone-400">Est. 2026 — Art & Culture</span>
+            </div>
+            <h1 class="serif-font text-[clamp(3.5rem,12vw,14rem)] font-light leading-[0.9] tracking-tighter mb-12">
+                <span class="block hero-reveal">CRAFTING</span>
+                <span class="block italic hero-reveal">ETERNITY.</span>
+            </h1>
+            
+            <p class="max-w-xl mx-auto text-sm md:text-base text-stone-500 font-light leading-relaxed mb-16 hero-reveal">
+                An immersive exploration of contemporary aesthetics and timeless craftsmanship. We bridge the gap between digital innovation and classical artistry.
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-12 justify-center items-center hero-reveal">
+                <a href="#gallery" class="group flex items-center gap-4 text-[11px] font-bold tracking-[0.3em] uppercase">
+                    Explore Gallery 
+                    <span class="w-12 h-[1px] bg-black group-hover:w-20 transition-all duration-500"></span>
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-12 right-12 hidden lg:flex flex-col items-end gap-2 text-[10px] font-bold tracking-[0.3em] uppercase text-stone-300 hero-reveal">
+            <span class="vertical-text">Scroll to discover</span>
+            <div class="h-20 w-[1px] bg-stone-200"></div>
+        </div>
+    </header>
+
+    <!-- The Vision Section -->
+    <section id="gallery" class="section-padding max-w-[1400px] mx-auto bg-white">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-20">
+            <div class="lg:col-span-5 flex flex-col justify-center">
+                <span class="text-[10px] font-bold tracking-[0.5em] text-stone-300 uppercase mb-8 block scroll-reveal">Philosophy</span>
+                <h2 class="serif-font text-5xl md:text-7xl font-light tracking-tight mb-10 leading-[1.1] scroll-reveal">
+                    The Art of <br><span class="italic">Observation.</span>
+                </h2>
+                <p class="text-stone-500 text-lg font-light leading-relaxed mb-12 scroll-reveal">
+                    We believe that true art is not just seen, but felt. It resides in the subtle nuances of shadow, the texture of the canvas, and the intentionality of every stroke.
+                </p>
+                <div class="scroll-reveal">
+                    <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=800&q=80" alt="Art 1" class="w-full h-64 object-cover filter grayscale hover:grayscale-0 transition-all duration-1000">
+                </div>
+            </div>
+            <div class="lg:col-span-7">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="space-y-10">
+                        <div class="aspect-[4/5] overflow-hidden scroll-reveal">
+                            <img src="https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?auto=format&fit=crop&w=800&q=80" alt="Art 2" class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000">
+                        </div>
+                        <div class="p-8 bg-[#f9f7f2] scroll-reveal">
+                            <h3 class="serif-font text-3xl italic mb-4">Timeless Form</h3>
+                            <p class="text-sm text-stone-500 font-light leading-relaxed">Exploring the geometry of the human experience through modern sculpture and digital rendering.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-10 md:pt-20">
+                        <div class="aspect-[4/5] overflow-hidden scroll-reveal">
+                            <img src="https://images.unsplash.com/photo-1767209307455-fe9c18b0cfd7?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Art 3" class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000">
+                        </div>
+                        <div class="p-8 border border-stone-100 scroll-reveal">
+                            <h3 class="serif-font text-3xl italic mb-4">Ethereal Light</h3>
+                            <p class="text-sm text-stone-500 font-light leading-relaxed">Capturing the dance between shadow and illumination in contemporary architecture.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Exhibition -->
+    <section class="py-40 bg-[#1a1a1a] text-white overflow-hidden">
+        <div class="flex gap-20 whitespace-nowrap marquee-text">
+            <h2 class="serif-font text-[15vw] font-light italic leading-none opacity-20">MODERN ANTIQUITY — BEYOND FORM — THE SILENT CANVAS — </h2>
+            <h2 class="serif-font text-[15vw] font-light italic leading-none opacity-20">MODERN ANTIQUITY — BEYOND FORM — THE SILENT CANVAS — </h2>
+        </div>
+    </section>
+
+    <!-- Upcoming Exhibitions Section -->
+    <section id="exhibitions" class="section-padding bg-white">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+                <div class="max-w-xl">
+                    <span class="text-[10px] font-bold tracking-[0.5em] text-stone-300 uppercase mb-8 block scroll-reveal">Calendar</span>
+                    <h2 class="serif-font text-5xl md:text-7xl font-light tracking-tight leading-none scroll-reveal">Seasonal <br><span class="italic">Showings.</span></h2>
+                </div>
+                <p class="text-stone-400 text-sm max-w-xs scroll-reveal">Join us for our upcoming curated experiences and private gallery viewings across our global locations.</p>
+            </div>
+
+            <div class="border-t border-stone-100">
+                <div class="group py-12 border-b border-stone-100 flex flex-col md:flex-row justify-between items-start md:items-center hover:bg-[#fbfbf9] transition-colors px-4 scroll-reveal">
+                    <div class="flex gap-12 items-center mb-4 md:mb-0">
+                        <span class="text-stone-300 font-light text-xl">FEB 12</span>
+                        <h3 class="serif-font text-3xl md:text-4xl italic">Ethereal Blueprints</h3>
+                    </div>
+                    <div class="flex gap-12 items-center w-full md:w-auto justify-between md:justify-end">
+                        <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-stone-400">Paris / Studio A</span>
+                        <a href="#" class="text-[10px] font-bold tracking-[0.2em] uppercase border-b border-black pb-1 opacity-0 group-hover:opacity-100 transition-opacity">Request Invite</a>
+                    </div>
+                </div>
+                <div class="group py-12 border-b border-stone-100 flex flex-col md:flex-row justify-between items-start md:items-center hover:bg-[#fbfbf9] transition-colors px-4 scroll-reveal">
+                    <div class="flex gap-12 items-center mb-4 md:mb-0">
+                        <span class="text-stone-300 font-light text-xl">MAR 05</span>
+                        <h3 class="serif-font text-3xl md:text-4xl italic">Digital Sovereignty</h3>
+                    </div>
+                    <div class="flex gap-12 items-center w-full md:w-auto justify-between md:justify-end">
+                        <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-stone-400">London / The Crypt</span>
+                        <a href="#" class="text-[10px] font-bold tracking-[0.2em] uppercase border-b border-black pb-1 opacity-0 group-hover:opacity-100 transition-opacity">Request Invite</a>
+                    </div>
+                </div>
+                <div class="group py-12 border-b border-stone-100 flex flex-col md:flex-row justify-between items-start md:items-center hover:bg-[#fbfbf9] transition-colors px-4 scroll-reveal">
+                    <div class="flex gap-12 items-center mb-4 md:mb-0">
+                        <span class="text-stone-300 font-light text-xl">APR 20</span>
+                        <h3 class="serif-font text-3xl md:text-4xl italic">Static Motion</h3>
+                    </div>
+                    <div class="flex gap-12 items-center w-full md:w-auto justify-between md:justify-end">
+                        <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-stone-400">NYC / Highline Art</span>
+                        <a href="#" class="text-[10px] font-bold tracking-[0.2em] uppercase border-b border-black pb-1 opacity-0 group-hover:opacity-100 transition-opacity">Soon</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artist Process Section -->
+    <section id="process" class="section-padding bg-[#fbfbf9]">
+        <div class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-32 items-center">
+            <div class="relative scroll-reveal">
+                <div class="aspect-square w-full bg-white p-4 shadow-xl rotate-[-3deg]">
+                    <img src="https://images.unsplash.com/photo-1545987796-200677ee1011?auto=format&fit=crop&w=1200&q=80" alt="Process" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute -bottom-10 -right-10 w-48 h-48 bg-stone-900 text-white flex items-center justify-center p-8 rotate-[6deg]">
+                    <p class="text-[10px] font-bold tracking-[0.4em] uppercase text-center leading-loose">The hand is the tool of the soul.</p>
+                </div>
+            </div>
+            <div>
+                <span class="text-[10px] font-bold tracking-[0.5em] text-stone-300 uppercase mb-8 block scroll-reveal">Our Method</span>
+                <h2 class="serif-font text-5xl md:text-8xl font-light tracking-tight mb-12 scroll-reveal">Pure <br><span class="italic">Intention.</span></h2>
+                <div class="space-y-12 scroll-reveal">
+                    <div class="flex gap-8 items-start">
+                        <span class="text-stone-300 font-light text-2xl">01</span>
+                        <div>
+                            <h4 class="font-bold text-xs tracking-[0.2em] uppercase mb-4">Conceptualization</h4>
+                            <p class="text-stone-500 font-light text-sm">Every project begins with a deep dive into historical context and future possibilities.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-8 items-start">
+                        <span class="text-stone-300 font-light text-2xl">02</span>
+                        <div>
+                            <h4 class="font-bold text-xs tracking-[0.2em] uppercase mb-4">Refinement</h4>
+                            <p class="text-stone-500 font-light text-sm">We iterate with surgical precision, stripping away the unnecessary to reveal the essential.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-8 items-start">
+                        <span class="text-stone-300 font-light text-2xl">03</span>
+                        <div>
+                            <h4 class="font-bold text-xs tracking-[0.2em] uppercase mb-4">Execution</h4>
+                            <p class="text-stone-500 font-light text-sm">Combining artisanal techniques with bleeding-edge technology for an unmatched finish.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Journal Section -->
+    <section id="journal" class="section-padding bg-white">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="text-center mb-24">
+                <span class="text-[10px] font-bold tracking-[0.5em] text-stone-300 uppercase mb-8 block scroll-reveal">The Archive</span>
+                <h2 class="serif-font text-5xl md:text-8xl font-light tracking-tight italic scroll-reveal">Latest Insights.</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="group scroll-reveal">
+                    <div class="aspect-video overflow-hidden mb-8">
+                        <img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Journal 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-stone-300 block mb-4">CRITIQUE / JAN 2026</span>
+                    <h3 class="serif-font text-2xl mb-4 group-hover:italic transition-all">The Resurgence of the Hand-Drawn Line in Digital Art.</h3>
+                    <p class="text-stone-500 text-sm font-light leading-relaxed mb-6">How the imperfection of physical gestures is finding its way back into our pixel-perfect screens.</p>
+                    <a href="#" class="text-[10px] font-bold tracking-[0.3em] uppercase border-b border-black pb-1">Read Article</a>
+                </div>
+                <div class="group scroll-reveal">
+                    <div class="aspect-video overflow-hidden mb-8">
+                        <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=800&q=80" alt="Journal 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-stone-300 block mb-4">STUDIO VISIT / DEC 2025</span>
+                    <h3 class="serif-font text-2xl mb-4 group-hover:italic transition-all">Inside the Atelier: A Morning with Marie-Claire.</h3>
+                    <p class="text-stone-500 text-sm font-light leading-relaxed mb-6">A deep dive into the experimental ceramics and glasswork defining the new season.</p>
+                    <a href="#" class="text-[10px] font-bold tracking-[0.3em] uppercase border-b border-black pb-1">Read Article</a>
+                </div>
+                <div class="group scroll-reveal">
+                    <div class="aspect-video overflow-hidden mb-8">
+                        <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=800&q=80" alt="Journal 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-stone-300 block mb-4">COLLECTION / NOV 2025</span>
+                    <h3 class="serif-font text-2xl mb-4 group-hover:italic transition-all">Acquiring the Infinite: A Guide to Modern Patronage.</h3>
+                    <p class="text-stone-500 text-sm font-light leading-relaxed mb-6">Understanding the shift from ownership to stewardship in the contemporary art market.</p>
+                    <a href="#" class="text-[10px] font-bold tracking-[0.3em] uppercase border-b border-black pb-1">Read Article</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Studio / Contact Section -->
+    <footer id="connect" class="section-padding bg-white border-t border-stone-100">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-20 mb-40">
+                <div class="lg:col-span-8 scroll-reveal">
+                    <h2 class="serif-font text-6xl md:text-[8vw] font-light tracking-tighter mb-16 leading-[0.8]">Begin the <br><span class="italic">Conversation.</span></h2>
+                    <a href="mailto:studio@themuse.art" class="text-2xl md:text-5xl font-light border-b border-black/10 pb-4 hover:border-black transition-all">studio@themuse.art</a>
+                </div>
+                <div class="lg:col-span-4 flex flex-col justify-end scroll-reveal">
+                    <div class="space-y-8">
+                        <div>
+                            <h4 class="text-[10px] font-bold tracking-[0.4em] uppercase text-stone-400 mb-4">Studio Location</h4>
+                            <p class="text-sm font-light">14 Rue des Beaux-Arts<br>75006 Paris, France</p>
+                        </div>
+                        <div>
+                            <h4 class="text-[10px] font-bold tracking-[0.4em] uppercase text-stone-400 mb-4">Follow</h4>
+                            <div class="flex gap-8 text-sm font-light">
+                                <a href="#" class="hover:text-stone-400 transition-colors">Instagram</a>
+                                <a href="#" class="hover:text-stone-400 transition-colors">Behance</a>
+                                <a href="#" class="hover:text-stone-400 transition-colors">Artsy</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 pt-12 border-t border-stone-50 text-stone-300 text-[9px] font-bold tracking-[0.4em] scroll-reveal">
+                <p>© 2026 QodeML Labs.</p>
+                <div class="flex gap-12">
+                    <a href="#" class="hover:text-black transition-colors">PRIVACY POLICY</a>
+                    <a href="#" class="hover:text-black transition-colors">TERMS OF SERVICE</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, {
+                x: e.clientX,
+                y: e.clientY,
+                duration: 0.1,
+                ease: "power2.out"
+            });
+        });
+
+        // Initialize Lenis
+        const lenis = new Lenis({
+            duration: 1.8,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+            wheelMultiplier: 1.1,
+            touchMultiplier: 2,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Sync ScrollTrigger
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Entrance
+        const tl = gsap.timeline();
+        tl.from(".reveal-up span", {
+            y: "100%",
+            duration: 1.5,
+            ease: "power4.out"
+        })
+        .from(".hero-reveal", {
+            y: 50,
+            opacity: 0,
+            duration: 1.2,
+            stagger: 0.2,
+            ease: "power3.out"
+        }, "-=1");
+
+        // Reveal animations on scroll
+        gsap.utils.toArray('.scroll-reveal').forEach(item => {
+            gsap.from(item, {
+                scrollTrigger: {
+                    trigger: item,
+                    start: "top 90%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 60,
+                opacity: 0,
+                duration: 1.2,
+                ease: "power3.out"
+            });
+        });
+
+        // Marquee Text Effect
+        gsap.to(".marquee-text", {
+            scrollTrigger: {
+                trigger: ".marquee-text",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1
+            },
+            x: -500,
+            ease: "none"
+        });
+
+        // Navbar interaction
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/90', 'backdrop-blur-md', 'py-6');
+                navbar.classList.remove('py-10');
+            } else {
+                navbar.classList.remove('bg-white/90', 'backdrop-blur-md', 'py-6');
+                navbar.classList.add('py-10');
+            }
+        });
+
+        // Hover effect for links
+        const links = document.querySelectorAll('a, button');
+        links.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                gsap.to(cursor, {
+                    scale: 6,
+                    backgroundColor: "transparent",
+                    border: "0.5px solid rgba(0,0,0,0.1)",
+                    duration: 0.3
+                });
+            });
+            link.addEventListener('mouseleave', () => {
+                gsap.to(cursor, {
+                    scale: 1,
+                    backgroundColor: "#1a1a1a",
+                    border: "none",
+                    duration: 0.3
+                });
+            });
+        });
+
+        // Force ScrollTrigger refresh on load
+        window.addEventListener('load', () => {
+            ScrollTrigger.refresh();
+        });
+    </script>
+<script id="dhws-dataInjector" src="/public/dhws-data-injector.js"></script>
+</body>
+</html>
